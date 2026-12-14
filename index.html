@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-    <title>WebKitty</title>
+    <title>موقع يوسف كريتوس من تطوير سيف</title>
     <meta name="description"
         content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.70 - 14.02." />
     <meta name="author" content="ArabPixel">
@@ -14,7 +14,7 @@
 
     <!-- Facebook / Discord / WhatsApp -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="WebKitty">
+    <meta property="og:title" content="موقع يوسف كريتوس من تطوير سيف">
     <meta property="og:description"
         content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.70 - 14.02.">
     <meta property="og:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
@@ -22,14 +22,88 @@
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="WebKitty">
+    <meta name="twitter:title" content="موقع يوسف كريتوس من تطوير سيف">
     <meta name="twitter:description"
         content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.70 - 14.02.">
     <meta name="twitter:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
     <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" id="main-stylesheet" href="">
     <link rel="stylesheet" id="color-stylesheet" href="">
+
+    <style>
+        /* خلفية الصورة من ورة */
+        #custom-bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-image: var(--custom-bg-url, none);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* طبقة تعتيم حمراء داكنة حتى يبرز النص مع صورة كريتوس */
+        #custom-bg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at center, rgba(127, 29, 29, 0.28) 0%, rgba(15, 5, 5, 0.72) 100%);
+            pointer-events: none;
+        }
+
+        /* الكتابة العلوية باللون الأحمر الناري */
+        #kratos-top-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            text-align: center;
+            padding: 9px 16px;
+            background: linear-gradient(90deg, rgba(69, 10, 10, 0.92) 0%, rgba(153, 27, 27, 0.92) 50%, rgba(69, 10, 10, 0.92) 100%);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid rgba(248, 113, 113, 0.45);
+            box-shadow: 0 4px 18px rgba(220, 38, 38, 0.35);
+            color: #fff5f5;
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.85);
+            font-weight: 800;
+            font-size: 15px;
+            letter-spacing: 0.4px;
+            pointer-events: none;
+        }
+
+        body {
+            padding-top: 40px;
+        }
+
+        /* لمسات حمراء متناسقة مع الهوية */
+        #ps-logo {
+            fill: #ef4444 !important;
+            filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.65));
+        }
+
+        #ps-logo-container {
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            box-shadow: 0 0 28px rgba(220, 38, 38, 0.25);
+        }
+
+        #choosejb-initial,
+        #exploit-status-panel,
+        #payloadsSection {
+            background-color: rgba(24, 12, 14, 0.82) !important;
+            border: 1px solid rgba(239, 68, 68, 0.28);
+        }
+    </style>
+
     <script>
+        // اسم الصورة المرفوعة في المستودع
+        var bgImageName = "logo.png";
+
+        document.documentElement.style.setProperty(
+            '--custom-bg-url',
+            bgImageName ? 'url("' + bgImageName + '")' : 'none'
+        );
+
         // Prevent "Theme Flash" by applying the href before the body renders
         var savedTheme = localStorage.getItem('theme') || "index";
         var savedColor = localStorage.getItem('color') || "default";
@@ -62,6 +136,11 @@
 </head>
 
 <body class="bg-gray-900 text-white">
+    <div id="custom-bg-layer" aria-hidden="true"></div>
+    <div id="custom-bg-overlay" aria-hidden="true"></div>
+
+    <div id="kratos-top-banner" dir="rtl">موقع يوسف كريتوس من تطوير سيف</div>
+
     <main class="mainContainer">
         <section id="initial-screen" class="relative flex flex-col items-center justify-center min-h-screen p-6 transition-opacity duration-700
             opacity-100">
@@ -113,7 +192,7 @@
                 <div id="ps-logo-container"
                     class="relative group cursor-pointer flex flex-col items-center justify-center p-8 rounded-full bg-white/5 hover:bg-white/10 transition-all duration-300 transform hover:scale-102">
                     <svg id="ps-logo" class="w-32 h-32 transition-all duration-500 ease-in-out" viewBox="0 0 32 32"
-                        fill="#3B82F6" xmlns="http://www.w3.org/2000/svg">
+                        fill="#ef4444" xmlns="http://www.w3.org/2000/svg">
                         <g id="SVGRepo_iconCarrier">
                             <path
                                 d="M0.69116 21.9548C-0.506476 22.7935 -0.284724 24.2384 2.44769 25.1419C5.18011 26.0455 8.35603 26.2323 11.1505 25.729C11.0707 25.729 11.3102 25.729 11.1505 25.729V22.8774L8.43588 23.8C7.39792 24.1355 6.35997 24.2194 5.32202 23.9677C4.5236 23.7161 4.68328 23.2129 5.64139 22.7935L11.1505 20.7806V17.6774L3.48565 20.4452C2.52754 20.7806 1.56943 21.2839 0.69116 21.9548ZM19.2146 9.37419V17.5097C22.4881 19.1871 25.0431 17.5097 25.0431 13.1484C25.0431 8.70323 23.5261 6.69032 19.1348 5.09677C16.8193 4.25806 14.4241 3.50323 12.0288 3V27.2387L17.6178 29V8.61935C17.6178 7.69677 17.6178 7.02581 18.2565 7.27742C19.1348 7.52903 19.2146 8.45161 19.2146 9.37419ZM29.5941 20.0258C27.2787 19.1871 24.8036 18.8516 22.4083 19.1032C21.0779 19.1906 19.8294 19.5869 18.5759 20.0258V23.2968L23.7656 21.2839C24.8036 20.9484 25.8415 20.8645 26.8795 21.1161C27.6779 21.3677 27.5182 21.871 26.5601 22.2903L18.5759 25.3935V28.5806L29.5941 24.3032C30.3925 23.9677 31.1111 23.5484 31.7499 22.8774C32.3088 22.0387 32.0692 20.8645 29.5941 20.0258Z">
@@ -133,10 +212,10 @@
                 <p id="PS4FW" class="text-white/70 text-lg mt-4">-</p>
                 <p id="exploitChainLabel" class="text-white/70 text-lg mb-4">-</p>
             </div>
-            <a class="hidden secondHostBtn bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
+            <a class="hidden secondHostBtn bg-red-600 hover:bg-red-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
                 href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
                 <button
-                    class="bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
+                    class="bg-red-600 hover:bg-red-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
                     payloads using a PayLoader - External link</button>
             </a>
 
@@ -145,22 +224,22 @@
                 <h3 class="text-xl font-semibold mb-4">Choose your HEN flavor</h3>
                 <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-8 rtl:gap-4 sm:rtl:gap-8">
                     <label
-                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto mb-2 sm:mb-0"
+                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-red-500 w-full sm:w-auto mb-2 sm:mb-0"
                         id="goldhen-label-initial">
                         <input type="radio" name="hen" value="GoldHEN" onchange="saveJbFlavor(this.name, this.value)"
-                            class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
+                            class="accent-red-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-red-400">
                         <span class="text-lg font-semibold text-white/90 select-none">GoldHEN</span>
                     </label>
                     <label id="PS4HEN-label-initial"
-                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
+                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-red-500 w-full sm:w-auto">
                         <input type="radio" name="hen" value="PS4HEN" onchange="saveJbFlavor(this.name, this.value)"
-                            class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
+                            class="accent-red-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-red-400">
                         <span class="text-lg font-semibold text-white/90 select-none">PS4HEN</span>
                     </label>
                     <label id="nexHEN-label-initial"
-                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
+                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-red-500 w-full sm:w-auto">
                         <input type="radio" name="hen" value="nexHEN" onchange="saveJbFlavor(this.name, this.value)"
-                            class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
+                            class="accent-red-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-red-400">
                         <span class="text-lg font-semibold text-white/90 select-none">nexHEN</span>
                     </label>
                 </div>
@@ -196,28 +275,28 @@
                     <!-- HEN Selector -->
                     <div id="henSelection" class="flex items-center justify-center">
                         <label
-                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500"
+                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-red-500"
                             id="goldhen-label-exploit">
-                            <input type="radio" name="hen2" value="GoldHEN" class="accent-blue-500 w-4 h-4 ml-2"
+                            <input type="radio" name="hen2" value="GoldHEN" class="accent-red-500 w-4 h-4 ml-2"
                                 onchange="saveJbFlavor(this.name, this.value)">
                             <span class="text-base font-semibold text-white/90 select-none">GoldHEN</span>
                         </label>
                         <label id="PS4HEN-label-exploit"
-                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500">
-                            <input type="radio" name="hen2" value="PS4HEN" class="accent-blue-500 w-4 h-4 ml-2"
+                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-red-500">
+                            <input type="radio" name="hen2" value="PS4HEN" class="accent-red-500 w-4 h-4 ml-2"
                                 onchange="saveJbFlavor(this.name, this.value)">
                             <span class="text-base font-semibold text-white/90 select-none">PS4HEN</span>
                         </label>
                         <label id="nexHEN-label-exploit"
-                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500">
-                            <input type="radio" name="hen2" value="nexHEN" class="accent-blue-500 w-4 h-4 ml-2"
+                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-red-500">
+                            <input type="radio" name="hen2" value="nexHEN" class="accent-red-500 w-4 h-4 ml-2"
                                 onchange="saveJbFlavor(this.name, this.value)">
                             <span class="text-base font-semibold text-white/90 select-none">nexHEN</span>
                         </label>
                     </div>
                     <div id="exploitActions">
                         <button id="exploitRun"
-                            class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 px-4 py-3 rounded-lg transition-colors">
+                            class="flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 px-4 py-3 rounded-lg transition-colors">
                             <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor"
                                 class="bi bi-play" viewBox="0 0 16 16" aria-hidden="true">
                                 <path
@@ -278,7 +357,7 @@
                         </div>
                         <div class="flex items-center flex-col gap-2">
                             <input type="text" id="ps4IpInput" title="PS4's IP (can be generated if the URL isn't localhost or 127.0.0.1)"
-                                class="hidden bg-blue-600 hover:bg-blue-700 p-1 rounded font-semibold transition-colors text-white border-transparent text-center"
+                                class="hidden bg-red-600 hover:bg-red-700 p-1 rounded font-semibold transition-colors text-white border-transparent text-center"
                                 placeholder="PS4 IP Address">
                             <select style="background: transparent;" id="ps4FwSelect"
                                 class="hidden p-1 text-center rounded font-semibold transition-colors text-white">
@@ -403,10 +482,10 @@
                                     file</p>
                                 <div class="flex gap-2">
                                     <input type="file" id="customPayloadInput" style="width: 150px;"
-                                        class="bg-gray-700 p-2 rounded flex-grow text-white border-transparent focus:ring-2 focus:ring-blue-500"
+                                        class="bg-gray-700 p-2 rounded flex-grow text-white border-transparent focus:ring-2 focus:ring-red-500"
                                         accept=".bin,.elf">
                                     <button id="sendCustomPayloadBtn" onclick="Loadpayloads('custom')"
-                                        class="hover:bg-blue-700 p-1 rounded font-semibold transition-colors text-white">
+                                        class="hover:bg-red-700 p-1 rounded font-semibold transition-colors text-white">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20px"
                                             shape-rendering="geometricPrecision" text-rendering="geometricPrecision"
                                             image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"
@@ -420,10 +499,10 @@
                         </div>
                     </div>
                     <a hidden
-                        class="secondHostBtn w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
+                        class="secondHostBtn w-full bg-red-600 hover:bg-red-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
                         href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
                         <button
-                            class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
+                            class="w-full bg-red-600 hover:bg-red-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
                             payloads using a payload loader - External link</button>
                     </a>
                 </div>
@@ -489,7 +568,7 @@
             </div>
 
             <button onclick="aboutPopup()"
-                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                class="mt-6 w-full bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
                 id="close-about">Close</button>
         </div>
     </div>
@@ -611,10 +690,10 @@
                     </label>
                     
                     <div id="autoJbTimer">
-                        <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
+                        <button class="bg-red-600 hover:bg-red-700 p-2 rounded font-semibold transition-colors"
                             onclick="changeAutoJbTimer('+')" aria-label="Increase delay">+</button>
                         <p id="autoJbTimerTextWrapper"><span id="autoJbTimerText">-</span><span>s</span></p>
-                        <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
+                        <button class="bg-red-600 hover:bg-red-700 p-2 rounded font-semibold transition-colors"
                             onclick="changeAutoJbTimer('-')" aria-label="Decrease delay">-</button>
                     </div>
                 </div>
@@ -632,7 +711,7 @@
                 </label>
             </div>
             <button onclick="ipGuess()"
-                class="hidden bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                class="hidden bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
                 id="scanPayLoader">
                 Scan for payload loader server
             </button>
@@ -642,7 +721,7 @@
                 Shutdown Server
             </button>
             <button onclick="settingsPopup()"
-                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                class="mt-6 w-full bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
                 id="close-settings">Close</button>
         </div>
     </div>
@@ -753,7 +832,7 @@
                 </div>
             </div>
             <button onclick="themePopup()"
-                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                class="mt-6 w-full bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
                 id="close-theme">Close</button>
         </div>
     </div>
@@ -768,13 +847,13 @@
             <div class="mt-6">
                 <h3 class="text-l font-bold mb-4">Select a temperature</h3>
                 <div class="flex justify-around gap-2 text-sm text-white/70 w-full">
-                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="60"
+                    <button class="mt-6 hover:bg-red-700 p-3 rounded font-semibold transition-colors" id="60"
                         onclick="loadFanThreshold(this.id);">60°C</button>
-                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="70"
+                    <button class="mt-6 hover:bg-red-700 p-3 rounded font-semibold transition-colors" id="70"
                         onclick="loadFanThreshold(this.id);">70°C</button>
-                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="80"
+                    <button class="mt-6 hover:bg-red-700 p-3 rounded font-semibold transition-colors" id="80"
                         onclick="loadFanThreshold(this.id);">80°C</button>
-                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="85"
+                    <button class="mt-6 hover:bg-red-700 p-3 rounded font-semibold transition-colors" id="85"
                         onclick="loadFanThreshold(this.id);">85°C</button>
                 </div>
             </div>
@@ -784,7 +863,7 @@
                 <small class="text-center" id="defaultTemp">Default</small>
             </div>
             <button onclick="chooseFanThreshold()"
-                class="mt-4 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                class="mt-4 w-full bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
                 id="close-fanChoose">
                 Close</button>
         </div>
@@ -884,4 +963,4 @@
     </script>
 </body>
 
-</html>
+                </html>
